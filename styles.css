@@ -1,0 +1,821 @@
+/* 基础重置和变量定义 */
+:root {
+    /* 主色调 - 深空紫与金色 */
+    --primary-dark: #0a0a1a;
+    --primary-purple: #1a0a2e;
+    --secondary-purple: #2d1b4e;
+    --accent-purple: #5d3a8f;
+    --glow-purple: #8b5cf6;
+    
+    /* 金色系 */
+    --gold-primary: #d4af37;
+    --gold-light: #f4e4bc;
+    --gold-dark: #8b7355;
+    --gold-glow: #ffd700;
+    
+    /* 辅助色 */
+    --cyan-glow: #00ffff;
+    --mystic-pink: #ff6b9d;
+    --shadow-black: rgba(0, 0, 0, 0.8);
+    
+    /* 字体 */
+    --font-title: 'Cinzel', 'Noto Serif SC', serif;
+    --font-body: 'Noto Serif SC', serif;
+    
+    /* 动画时长 */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.4s;
+    --transition-slow: 0.8s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--primary-dark);
+    color: var(--gold-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 背景效果 */
+.mystical-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, var(--gold-glow), transparent),
+        radial-gradient(2px 2px at 40px 70px, var(--glow-purple), transparent),
+        radial-gradient(1px 1px at 90px 40px, var(--cyan-glow), transparent),
+        radial-gradient(2px 2px at 160px 120px, var(--gold-glow), transparent),
+        radial-gradient(1px 1px at 230px 180px, var(--mystic-pink), transparent),
+        radial-gradient(2px 2px at 300px 80px, var(--glow-purple), transparent),
+        radial-gradient(1px 1px at 350px 150px, var(--cyan-glow), transparent);
+    background-size: 400px 250px;
+    animation: twinkle 8s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 0.4; }
+}
+
+.nebula {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(139, 92, 246, 0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(45, 27, 78, 0.4) 0%, transparent 70%);
+    filter: blur(60px);
+}
+
+/* 头部样式 */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.moon-icon {
+    font-size: 2.5rem;
+    color: var(--gold-primary);
+    text-shadow: 0 0 20px var(--gold-glow);
+    animation: moonGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { text-shadow: 0 0 20px var(--gold-glow); }
+    to { text-shadow: 0 0 40px var(--gold-glow), 0 0 60px var(--glow-purple); }
+}
+
+.header h1 {
+    font-family: var(--font-title);
+    font-size: 3rem;
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-light) 50%, var(--gold-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    letter-spacing: 8px;
+    position: relative;
+}
+
+.header h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--gold-dark);
+    margin-top: 20px;
+    letter-spacing: 4px;
+}
+
+/* 主体内容区域 */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 区块标题样式 */
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.section-title h2 {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    color: var(--gold-primary);
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.decoration {
+    color: var(--glow-purple);
+    font-size: 1.2rem;
+    animation: rotateDecoration 4s linear infinite;
+}
+
+@keyframes rotateDecoration {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 抽牌区域样式 */
+.draw-section {
+    background: linear-gradient(135deg, rgba(45, 27, 78, 0.4) 0%, rgba(26, 10, 46, 0.6) 100%);
+    border: 1px solid var(--accent-purple);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 
+        0 0 40px rgba(139, 92, 246, 0.2),
+        inset 0 0 60px rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* 牌阵选择 */
+.spread-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.spread-btn {
+    background: linear-gradient(135deg, rgba(93, 58, 143, 0.3) 0%, rgba(45, 27, 78, 0.5) 100%);
+    border: 2px solid var(--accent-purple);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.spread-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    border-color: var(--gold-primary);
+}
+
+.spread-btn.active {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(139, 92, 246, 0.3) 100%);
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+}
+
+.spread-icon {
+    font-size: 1.5rem;
+    color: var(--gold-primary);
+}
+
+.spread-name {
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.spread-desc {
+    font-size: 0.85rem;
+    color: var(--gold-dark);
+}
+
+/* 问题输入区域 */
+.question-section {
+    margin-bottom: 30px;
+}
+
+.question-section label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--gold-primary);
+    font-size: 1rem;
+}
+
+.question-section input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(26, 10, 46, 0.6);
+    border: 2px solid var(--accent-purple);
+    border-radius: 10px;
+    color: var(--gold-light);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: all var(--transition-fast);
+}
+
+.question-section input:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.question-section input::placeholder {
+    color: var(--gold-dark);
+}
+
+/* 抽牌按钮 */
+.draw-cards-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    background: linear-gradient(135deg, var(--accent-purple) 0%, var(--secondary-purple) 50%, var(--accent-purple) 100%);
+    background-size: 200% 200%;
+    border: 2px solid var(--gold-primary);
+    border-radius: 50px;
+    color: var(--gold-light);
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: 
+        0 10px 40px rgba(139, 92, 246, 0.4),
+        inset 0 0 20px rgba(212, 175, 55, 0.2);
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.draw-cards-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 15px 50px rgba(139, 92, 246, 0.6),
+        0 0 60px rgba(212, 175, 55, 0.4);
+    border-color: var(--gold-glow);
+}
+
+.draw-cards-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-icon {
+    font-size: 1.5rem;
+    animation: crystalGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes crystalGlow {
+    from { filter: drop-shadow(0 0 5px var(--gold-glow)); }
+    to { filter: drop-shadow(0 0 20px var(--gold-glow) drop-shadow(0 0 30px var(--glow-purple))); }
+}
+
+/* 解读区域 */
+.reading-section {
+    background: linear-gradient(135deg, rgba(45, 27, 78, 0.3) 0%, rgba(26, 10, 46, 0.5) 100%);
+    border: 1px solid var(--accent-purple);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 
+        0 0 60px rgba(139, 92, 246, 0.2),
+        inset 0 0 80px rgba(139, 92, 246, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.reading-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.new-reading-btn {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, rgba(93, 58, 143, 0.4) 0%, rgba(45, 27, 78, 0.6) 100%);
+    border: 2px solid var(--accent-purple);
+    border-radius: 25px;
+    color: var(--gold-light);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.new-reading-btn:hover {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+}
+
+/* 卡片容器 */
+.cards-container {
+    display: grid;
+    gap: 25px;
+    margin-bottom: 40px;
+    justify-content: center;
+}
+
+/* 不同牌阵的布局 */
+.cards-container.spread-single {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cards-container.spread-three {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 900px;
+}
+
+.cards-container.spread-celtic {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, auto);
+    max-width: 1000px;
+    gap: 15px;
+}
+
+.cards-container.spread-horseshoe {
+    grid-template-columns: repeat(7, 1fr);
+    max-width: 1400px;
+}
+
+/* 塔罗牌卡片 */
+.tarot-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3.5;
+    max-width: 220px;
+    margin: 0 auto;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tarot-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-back {
+    background: linear-gradient(135deg, 
+        var(--secondary-purple) 0%, 
+        var(--primary-purple) 50%,
+        var(--secondary-purple) 100%);
+    border: 3px solid var(--gold-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        inset 0 0 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.card-back-pattern {
+    width: 80%;
+    height: 80%;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 175, 55, 0.1) 10px, rgba(212, 175, 55, 0.1) 20px),
+        repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(139, 92, 246, 0.1) 10px, rgba(139, 92, 246, 0.1) 20px);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    position: relative;
+}
+
+.card-back-pattern::before {
+    content: '☆';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--gold-primary);
+    text-shadow: 0 0 20px var(--gold-glow);
+}
+
+.card-front {
+    background: linear-gradient(135deg, 
+        rgba(45, 27, 78, 0.95) 0%, 
+        rgba(26, 10, 46, 0.98) 100%);
+    border: 3px solid var(--gold-primary);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 
+        0 0 30px rgba(212, 175, 55, 0.3),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-image {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.card-image-content {
+    font-size: 4rem;
+    text-shadow: 0 0 30px var(--glow-purple);
+}
+
+.card-info {
+    padding: 15px;
+    background: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(0, 0, 0, 0.3) 100%);
+    text-align: center;
+}
+
+.card-number {
+    font-size: 0.75rem;
+    color: var(--gold-dark);
+    letter-spacing: 2px;
+}
+
+.card-name {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    color: var(--gold-light);
+    margin-top: 5px;
+}
+
+.card-position {
+    font-size: 0.8rem;
+    color: var(--glow-purple);
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* 位置标签 */
+.position-label {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--gold-primary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+/* 解读分析区域 */
+.reading-analysis {
+    background: linear-gradient(135deg, 
+        rgba(45, 27, 78, 0.4) 0%, 
+        rgba(26, 10, 46, 0.6) 100%);
+    border: 1px solid var(--accent-purple);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: inset 0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.analysis-header h3 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    color: var(--gold-primary);
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--accent-purple);
+}
+
+.analysis-content {
+    line-height: 1.8;
+}
+
+.analysis-section {
+    margin-bottom: 25px;
+}
+
+.analysis-section h4 {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    color: var(--glow-purple);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.analysis-section h4::before {
+    content: '◆';
+    color: var(--gold-primary);
+    font-size: 0.7rem;
+}
+
+.analysis-section p {
+    color: var(--gold-light);
+    text-align: justify;
+    padding-left: 20px;
+    border-left: 2px solid var(--accent-purple);
+}
+
+/* 页脚 */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--accent-purple);
+    margin-top: 40px;
+}
+
+.footer p {
+    color: var(--gold-dark);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .cards-container.spread-horseshoe {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, auto);
+    }
+}
+
+@media (max-width: 900px) {
+    .cards-container.spread-three {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cards-container.spread-celtic {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .cards-container.spread-horseshoe {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+    
+    .logo {
+        gap: 10px;
+    }
+    
+    .moon-icon {
+        font-size: 1.8rem;
+    }
+    
+    .draw-section,
+    .reading-section {
+        padding: 25px;
+    }
+    
+    .spread-options {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .spread-btn {
+        padding: 15px;
+    }
+    
+    .cards-container.spread-three,
+    .cards-container.spread-celtic,
+    .cards-container.spread-horseshoe {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .reading-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .spread-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .draw-cards-btn {
+        font-size: 1.1rem;
+        padding: 15px 30px;
+    }
+    
+    .cards-container.spread-three,
+    .cards-container.spread-celtic,
+    .cards-container.spread-horseshoe {
+        grid-template-columns: 1fr;
+    }
+    
+    .analysis-section h4 {
+        font-size: 1rem;
+    }
+}
+
+/* 加载动画 */
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--accent-purple);
+    border-top-color: var(--gold-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 渐入动画 */
+.fade-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 卡片出现动画 */
+.card-appear {
+    animation: cardAppear 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+}
+
+@keyframes cardAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotateY(90deg);
+    }
+    50% {
+        transform: scale(1.1) rotateY(45deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+}
+
+/* 逆位标记 */
+.reversed-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--mystic-pink), var(--glow-purple));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: white;
+    box-shadow: 0 0 15px var(--mystic-pink);
+    z-index: 10;
+}
+
+/* 符文装饰 */
+.rune-decoration {
+    position: fixed;
+    font-size: 2rem;
+    color: var(--accent-purple);
+    opacity: 0.3;
+    pointer-events: none;
+    animation: floatRune 8s ease-in-out infinite;
+}
+
+@keyframes floatRune {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+        opacity: 0.6;
+    }
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-purple);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent-purple), var(--gold-primary));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--glow-purple), var(--gold-light));
+}
+
+/* 选择文字样式 */
+::selection {
+    background: var(--glow-purple);
+    color: var(--gold-light);
+}

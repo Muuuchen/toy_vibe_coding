@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘塔罗 - 命运之轮</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mystical-bg">
+        <div class="stars"></div>
+        <div class="nebula"></div>
+    </div>
+    
+    <header class="header">
+        <div class="logo">
+            <div class="moon-icon">☽</div>
+            <h1>神秘塔罗</h1>
+            <div class="moon-icon">☾</div>
+        </div>
+        <p class="subtitle">探索命运，揭示未来</p>
+    </header>
+
+    <main class="main-content">
+        <!-- 抽牌设置区域 -->
+        <section class="draw-section" id="drawSection">
+            <div class="section-title">
+                <span class="decoration">✦</span>
+                <h2>选择你的牌阵</h2>
+                <span class="decoration">✦</span>
+            </div>
+            
+            <div class="spread-options">
+                <button class="spread-btn active" data-spread="single" data-count="1">
+                    <span class="spread-icon">●</span>
+                    <span class="spread-name">单张牌</span>
+                    <span class="spread-desc">当下指引</span>
+                </button>
+                <button class="spread-btn" data-spread="three" data-count="3">
+                    <span class="spread-icon">● ● ●</span>
+                    <span class="spread-name">三张牌</span>
+                    <span class="spread-desc">过去·现在·未来</span>
+                </button>
+                <button class="spread-btn" data-spread="celtic" data-count="10">
+                    <span class="spread-icon">✡</span>
+                    <span class="spread-name">凯尔特十字</span>
+                    <span class="spread-desc">深度解读</span>
+                </button>
+                <button class="spread-btn" data-spread="horseshoe" data-count="7">
+                    <span class="spread-icon">⌒</span>
+                    <span class="spread-name">马蹄形</span>
+                    <span class="spread-desc">全面分析</span>
+                </button>
+            </div>
+
+            <div class="question-section">
+                <label for="userQuestion">心中默念你的问题（可选）：</label>
+                <input type="text" id="userQuestion" placeholder="例如：我近期的感情发展如何？" maxlength="100">
+            </div>
+
+            <button class="draw-cards-btn" id="drawCardsBtn">
+                <span class="btn-icon">🔮</span>
+                <span class="btn-text">开始抽牌</span>
+            </button>
+        </section>
+
+        <!-- 牌阵展示区域 -->
+        <section class="reading-section hidden" id="readingSection">
+            <div class="reading-header">
+                <div class="section-title">
+                    <span class="decoration">✦</span>
+                    <h2 id="spreadTitle">牌阵解读</h2>
+                    <span class="decoration">✦</span>
+                </div>
+                <button class="new-reading-btn" id="newReadingBtn">
+                    <span>重新抽牌</span>
+                </button>
+            </div>
+
+            <div class="cards-container" id="cardsContainer">
+                <!-- 卡片将通过JavaScript动态生成 -->
+            </div>
+
+            <div class="reading-analysis" id="readingAnalysis">
+                <div class="analysis-header">
+                    <h3>📜 综合解读</h3>
+                </div>
+                <div class="analysis-content" id="analysisContent">
+                    <!-- 分析内容将通过JavaScript生成 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>神秘塔罗 · 仅供娱乐参考 · 命运掌握在自己手中</p>
+    </footer>
+
+    <script src="tarot-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
